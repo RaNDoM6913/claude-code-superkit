@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "repository": "RaNDoM6913/claude-code-superkit",
-  "checked_on": "2026-11-28",
+  "checked_on": "2026-11-29",
   "checked_on_timezone": "Europe/Warsaw",
   "daily_data_timezone": "UTC",
   "refresh_mode": "scheduled_every_2_days_plus_manual_on_user_request",
@@ -23,12 +23,12 @@
   },
   "npm": {
     "package": "claude-code-superkit",
-    "source": "https://api.npmjs.org/downloads/range/2026-10-16:2026-11-27/claude-code-superkit",
+    "source": "https://api.npmjs.org/downloads/range/2026-10-16:2026-11-28/claude-code-superkit",
     "latest_available_day_source": "https://api.npmjs.org/downloads/point/last-day/claude-code-superkit",
     "first_publication_date": "2026-10-16",
     "coverage_start": "2026-10-16",
-    "data_through": "2026-11-27",
-    "total_downloads": 904,
+    "data_through": "2026-11-28",
+    "total_downloads": 908,
     "unobserved_ranges": [],
     "daily_downloads": {
       "2026-10-16": 275,
@@ -73,21 +73,22 @@
       "2026-11-24": 9,
       "2026-11-25": 7,
       "2026-11-26": 5,
-      "2026-11-27": 12
+      "2026-11-27": 12,
+      "2026-11-28": 4
     }
   },
   "git": {
     "source": "https://api.github.com/repos/RaNDoM6913/claude-code-superkit/traffic/clones",
     "coverage_start": "2026-10-19",
-    "data_through": "2026-11-27",
+    "data_through": "2026-11-28",
     "history_before_coverage_start": "unavailable",
-    "total_recorded_clones": 2138,
+    "total_recorded_clones": 2203,
     "unobserved_ranges": [],
     "last_api_window": {
-      "start": "2026-11-14",
-      "end": "2026-11-27",
-      "total_clones": 1658,
-      "unique_cloners": 444
+      "start": "2026-11-15",
+      "end": "2026-11-28",
+      "total_clones": 1707,
+      "unique_cloners": 461
     },
     "daily_clones": {
       "2026-10-19": 7,
@@ -129,10 +130,11 @@
       "2026-11-24": 54,
       "2026-11-25": 20,
       "2026-11-26": 36,
-      "2026-11-27": 145
+      "2026-11-27": 145,
+      "2026-11-28": 65
     },
     "unique_cloners": {
-      "total": 772,
+      "total": 803,
       "method": "unique cloners of the first saved API window plus the sum of daily unique cloners for each later UTC date; people active on several periods are counted once per period, so this is an upper bound on distinct people",
       "base_period": {
         "start": "2026-10-19",
@@ -166,7 +168,8 @@
         "2026-11-24": 19,
         "2026-11-25": 13,
         "2026-11-26": 23,
-        "2026-11-27": 14
+        "2026-11-27": 14,
+        "2026-11-28": 31
       },
       "unobserved_daily_uniques": "Dates before 2026-11-02 were saved only as one window aggregate; daily uniques for them are unavailable."
     }
@@ -583,6 +586,28 @@
       "release_archives_previous": 20,
       "release_archives_total": 20,
       "notes": "Automated refresh (update_counters.py). Full npm history 2026-10-16..2026-11-27 re-compared; Git clones window re-checked; unfinished UTC day 2026-11-28 not saved."
+    },
+    {
+      "checked_on": "2026-11-29",
+      "kind": "incremental",
+      "previous_npm_total": 904,
+      "npm_total": 908,
+      "previous_git_total": 2138,
+      "git_total": 2203,
+      "previous_unique_total": 772,
+      "unique_total": 803,
+      "npm_data_through": "2026-11-28",
+      "git_data_through": "2026-11-28",
+      "new_dates": [
+        "2026-11-28"
+      ],
+      "npm_added": 4,
+      "git_added": 65,
+      "unique_added": 31,
+      "corrections_to_saved_days": [],
+      "release_archives_previous": 20,
+      "release_archives_total": 20,
+      "notes": "Automated refresh (update_counters.py). Full npm history 2026-10-16..2026-11-28 re-compared; Git clones window re-checked; unfinished UTC day 2026-11-29 not saved."
     }
   ]
 }
