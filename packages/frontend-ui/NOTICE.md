@@ -117,9 +117,15 @@ Files in this package that draw on this source:
   checks (a line-length cap judged wherever it is set, one tracking value
   never spread across every size, faces that adjust spacing by optical size)
   from `ui-cheatsheet.md` and the `apple-design` skill.
+- `rules/motion-and-animation.md`: the "Pointer and gestures" section (the
+  same points as the motion reviewer's checks), from the `review-animations`
+  and `gestures` skills.
+- `rules/interaction-polish.md`: the "Touch and mobile web" section and the
+  "Counts and dates" lines, from the `mobile-native` skill and
+  `ui-cheatsheet.md`.
 
-All wording, structure, severity rules and examples are our own; no prose was
-copied. Unlike section 2 (an earlier repository without a license), this
+All wording, structure and severity rules are our own; no prose was copied
+(a few short example strings, such as "1 members", match the source's). Unlike section 2 (an earlier repository without a license), this
 source is MIT-licensed, so material may be adapted with this attribution.
 
 ---

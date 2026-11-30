@@ -51,6 +51,7 @@ Rules and anti-patterns in this package are adapted from:
 
 - [Impeccable](https://github.com/pbakaus/impeccable) by Paul Bakaus (Apache License 2.0) — itself derived from [Anthropic frontend-design](https://github.com/anthropics/skills/tree/main/skills/frontend-design)
 - [Emil Kowalski's design engineering philosophy](https://emilkowal.ski/skill) — ideas only, re-expressed in our own prose
+- [emilkowalski/skills](https://github.com/emilkowalski/skills) by Emil Kowalski (MIT License) — ideas for the pointer, gesture, touch and worst-case data guidance, re-expressed in our own prose
 
 See `NOTICE.md` for full attribution and the LICENSE text.
 

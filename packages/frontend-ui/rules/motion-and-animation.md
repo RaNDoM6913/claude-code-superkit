@@ -1,7 +1,7 @@
 ---
 name: motion-and-animation
-description: "UI motion rules — the 4-question animation framework, easing curves, duration tables, springs, reduced motion. Auto-loaded when editing UI files."
-tokens: 2655
+description: "UI motion rules — the 4-question animation framework, easing curves, duration tables, springs, hover and gesture motion, reduced motion. Auto-loaded when editing UI files."
+tokens: 2977
 alwaysApply: false
 paths:
   - "**/*.tsx"
@@ -202,6 +202,27 @@ const rotation = useSpring(mouseX * 0.1, {
 });
 ```
 
+## Pointer and gestures
+
+- **Hover motion stays off touch.** A `:hover` state that moves or
+  scales its element goes inside a hover media query
+  (`@media (hover: hover)`; add `and (pointer: fine)` in hand-written
+  CSS): a tap can leave `:hover` applied after the finger lifts. Color-
+  or opacity-only hover needs no gate. A hover that reveals content or
+  a control is never fixed by gating — give it a focus and touch path.
+- **Hold-to-confirm is asymmetric.** The fill runs `linear` for the
+  whole hold (it shows time passing; exempt from the 300ms cap) and
+  returns with a short `ease-out` on early release. Confirm from a
+  timer, never `transitionend`: the reduced-motion block below ends the
+  fill at once.
+- **Hand-written drags track the pointer 1:1.** Call
+  `setPointerCapture` once the drag starts, so it survives leaving the
+  element — capturing at pointer-down takes the `click` away from
+  buttons and links inside. Follow one pointer and ignore a second
+  finger; keep no `transition` or spring on the dragged property while
+  the pointer is down; dismiss on distance or on a fast flick, never
+  distance alone.
+
 ## Reduced motion — required, not optional
 
 ```css
@@ -250,6 +271,7 @@ skipping it is an accessibility bug.
 - Use `scale(0)` as entry — `scale(0.95)` reads as natural.
 - Use the same duration everywhere. Duration is a property, not a
   constant.
+- Move or scale an element on `:hover` outside a hover media query.
 
 ## Output format for motion review
 
@@ -280,4 +302,5 @@ configurations, and the 4-question framework structure are adapted from
 Emil Kowalski's design-engineering skill (https://emilkowal.ski/skill).
 Prose has been written independently for this package. Remaining
 material draws from Impeccable's `reference/motion-design.md` (Apache-
-2.0). See `../NOTICE.md`.
+2.0). The "Pointer and gestures" section adapts ideas from
+`emilkowalski/skills` (MIT). See `../NOTICE.md`.

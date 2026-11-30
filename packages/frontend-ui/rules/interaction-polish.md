@@ -1,7 +1,7 @@
 ---
 name: interaction-polish
-description: "Interactive element polish — buttons, modals, drawers, forms, focus states, loading, UX writing. The invisible details that compound into 'feels right'. Auto-loaded when editing UI files."
-tokens: 2837
+description: "Interactive element polish — buttons, modals, drawers, forms, focus states, loading, UX writing, touch and mobile web. The invisible details that compound into 'feels right'. Auto-loaded when editing UI files."
+tokens: 3310
 alwaysApply: false
 paths:
   - "**/*.tsx"
@@ -277,6 +277,14 @@ forward.
 - Irrecoverable actions require typing the resource name, not just
   clicking a button.
 
+### Counts and dates
+
+- Plural forms come from the project's i18n plural keys, else
+  `Intl.PluralRules` — "1 members" is a bug, and a `count === 1` test
+  holds only while every supported locale has two plural forms.
+- Relative time ("3 days ago") switches to an absolute date after about
+  a week — "340 days ago" leaves the arithmetic to the reader.
+
 ## Tooltips
 
 - Delay on first hover: 400–700ms — no instant flashing when the
@@ -286,6 +294,29 @@ forward.
 - Critical information never lives only in a tooltip — mobile and
   keyboard users may never trigger it.
 - Short: "Save changes (⌘S)" — not a sentence.
+
+## Touch and mobile web
+
+Applies when the project supports touch.
+
+- **Text inputs at 16px or more** on touch layouts (`input`,
+  `textarea`, `select`): iOS Safari can zoom the page when smaller text
+  takes focus. Never stop the zoom with `maximum-scale=1` or
+  `user-scalable=no` — that can disable pinch-zoom.
+- **App shells use `100dvh`** after a `100vh` fallback line: `100vh`
+  ignores the mobile browser's toolbar, so a bottom-pinned control can
+  sit under it. A full-height hero uses `100svh` — `dvh` resizes as
+  the toolbar hides.
+- **Safe areas:** with `viewport-fit=cover`, pad fixed or sticky edge
+  bars, toasts and sheets with `env(safe-area-inset-*)`.
+- **Pointer-driven gesture surfaces declare `touch-action`**, which
+  names what the browser keeps: `pan-y` on a JS-dragged horizontal
+  carousel, `none` when the gesture owns both axes — otherwise the
+  browser pans and cancels the gesture. Native scrollers (`overflow`,
+  scroll-snap) need none.
+- **Selection:** `user-select: none` with `-webkit-user-select: none`
+  (Safari) on controls the user holds or drags — never on text users
+  copy.
 
 ## Responsiveness (the UI feel, not layout)
 
@@ -325,6 +356,12 @@ forward.
   overlay.
 - Forget body scroll-lock (with padding compensation) when a modal
   opens.
+- Put `touch-action: none` on the page or a container the user
+  scrolls — it blocks touch scrolling and pinch-zoom (a map or canvas
+  that pans itself is the exception).
+- Let `user-select: none` reach text users copy (errors, IDs,
+  addresses, codes) — set on it, or on `body` without re-enabling
+  `text` on content.
 
 ---
 
@@ -332,4 +369,6 @@ Attribution: interaction patterns (button `:active`, modal/popover
 transform-origin conventions, drawer easing, optimistic UI) draw from
 Emil Kowalski's design-engineering skill (ideas only, prose independent).
 UX writing material adapted from Impeccable's `reference/ux-writing.md`
-+ `reference/interaction-design.md` (Apache-2.0). See `../NOTICE.md`.
++ `reference/interaction-design.md` (Apache-2.0). The "Touch and mobile
+web" and "Counts and dates" sections adapt ideas from
+`emilkowalski/skills` (MIT). See `../NOTICE.md`.

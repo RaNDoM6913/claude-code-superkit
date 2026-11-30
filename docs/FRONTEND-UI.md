@@ -139,11 +139,11 @@ Explicit bans: nested cards, everything-wrapped-in-cards, identical-card-grid te
 
 ### 5. `motion-and-animation.md` -- the 4-question framework
 
-**Scope:** UI files. **Purpose:** the 4-question animation decision framework, custom easing constants, duration table, springs vs duration, reduced motion. **Enforcement:**
+**Scope:** UI files. **Purpose:** the 4-question animation decision framework, custom easing constants, duration table, springs vs duration, hover and gesture motion, reduced motion. **Enforcement:**
 
 The 4 questions in order: (1) should this animate at all? [frequency-of-exposure table]; (2) what is the purpose? [spatial consistency / state indication / explanation / feedback / preventing jarring change -- if none apply, remove it]; (3) what easing? [decision flow: entering/exiting → `ease-out`; on-screen morph → `ease-in-out`; hover → `ease`; marquee → `linear`; `ease-in` is CRITICAL on UI]; (4) how long? [duration table below].
 
-Ships 4 canonical cubic-beziers (see Motion reference section). Springs are for drag/momentum/interruptible; duration is for simple state transitions. `prefers-reduced-motion` is required, not optional.
+Ships 4 canonical cubic-beziers (see Motion reference section). Springs are for drag/momentum/interruptible; duration is for simple state transitions. `prefers-reduced-motion` is required, not optional. A "Pointer and gestures" section covers hover motion kept inside a hover media query (a DO NOT item when it is not), hold-to-confirm timing (linear fill, fast release, confirmed from a timer) and hand-written drags (pointer capture once the drag starts, one pointer, no transition while dragging, dismissal on a fast flick).
 
 ### 6. `interaction-polish.md` -- buttons, modals, forms, focus
 
@@ -168,6 +168,9 @@ Ships 4 canonical cubic-beziers (see Motion reference section). Springs are for 
 | Optimistic UI on clearly-optimistic mutations | 10× faster perceived |
 | Verb-specific buttons (`Delete project`, not `Confirm`) | Muscle memory on "Confirm" |
 | Prescriptive empty states with CTA | Not "No data" in 14px grey |
+| Plural forms from i18n keys or `Intl.PluralRules`; absolute dates after about a week | "1 members", "340 days ago" |
+| Touch: text inputs ≥16px, `100dvh` app shells, safe-area padding, `touch-action` on gesture surfaces | Mobile browsers zoom, cover or cancel otherwise |
+| No `touch-action: none` on the page or a scrolled container; `user-select: none` never reaches copyable text | Blocks scrolling, zoom and copying |
 
 ### 7. `ui-anti-patterns.md` -- the rejection list
 
