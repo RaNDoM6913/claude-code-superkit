@@ -1,7 +1,7 @@
 ---
 name: ui-edge-case-reviewer
 description: "Read-only worst-case data review of 2D UI source — long, short and non-Latin text, 0/1/huge counts, plurals, translations, empty or huge lists, dates, missing media and optional fields. Dispatch when a component rendering user, API or locale data (row, card, table, count, badge, avatar) was added or changed; when number, date, plural, initials or truncation logic changed; when the user asks to stress-test or find edge cases in UI; or when ui-reviewer routes an edge-case hand-off. Do NOT dispatch for backend, 3D/WebGL or test code, untranslated static copy, or type-scale, motion, focus, contrast or copy-voice questions."
-tokens: 4476
+tokens: 4486
 model: opus
 tools: Read, Grep, Glob, Bash
 ---
@@ -22,7 +22,7 @@ You check 2D UI against the worst realistic data it will receive and prove each 
 
 ## Phase 0 — Load Project Context
 
-Read if present, skip silently if absent: `CLAUDE.md` or `AGENTS.md`; `docs/architecture/frontend-*.md`, design-system or i18n docs; `.claude/rules/interaction-polish.md`, `typography-guidelines.md` (absent → SKIPPED); the manifest; i18n config and locale files.
+Read if present, skip silently if absent: `CLAUDE.md` or `AGENTS.md`; `DESIGN.md` (recorded design decisions); `docs/architecture/frontend-*.md`, design-system or i18n docs; `.claude/rules/interaction-polish.md`, `typography-guidelines.md` (absent → SKIPPED); the manifest; i18n config and locale files.
 Establish from `file:line`, else ASSUMED: supported locales (none → one); how numbers, dates and plurals are formatted (`Intl`, i18n plural keys, a library, a helper); the container width (parent layout; unknown → 320px, the WCAG 1.4.10 reflow width).
 Citable rule lines — a finding resting only on one is SUGGESTION (file or section absent → `package default`, same cap); user failures keep their severity: `interaction-polish.md` § Tooltips (critical information never only in a tooltip) and § Counts and dates (plural forms, the relative-date cutoff); `typography-guidelines.md` § OpenType features (`tnum` for numeric columns: "the `tnum` line").
 

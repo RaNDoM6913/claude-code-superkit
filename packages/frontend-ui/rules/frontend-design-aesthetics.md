@@ -1,7 +1,7 @@
 ---
 name: frontend-design-aesthetics
 description: "Top-level principles for producing distinctive, production-grade frontend UI. Points at deeper rules (typography, color, motion, etc.). Auto-loaded when editing UI files."
-tokens: 1355
+tokens: 1432
 alwaysApply: false
 paths:
   - "**/*.tsx"
@@ -54,7 +54,7 @@ distinctive, production-grade result.
    rare/first-time interactions can be expressive. Everything in between
    needs a clear "why". See `motion-and-animation.md`.
 
-## The five rejections (applied without exception)
+## The five rejections (applied unless the project documents otherwise)
 
 These are in `ui-anti-patterns.md` in detail. In short:
 
@@ -90,12 +90,17 @@ code tells you what was built, not who it's for or how it should feel.**
    name of the frontend, tech stack. An app called "ONYX" with a
    glassmorphism design system and luxury product vocabulary is not the
    same as a "corp-dashboard" for ops engineers.
-3. **`docs/architecture/frontend-*.md`** if present — screen structure,
+3. **`DESIGN.md` at project root**, if present — design decisions the
+   user already made (recorded by `/superkit-evolve design`). They
+   outrank this package's defaults, the five rejections included, but
+   never accessibility requirements (contrast, visible focus, reduced
+   motion).
+4. **`docs/architecture/frontend-*.md`** if present — screen structure,
    navigation model, design token system.
-4. **Auto-memory, only if available.** Prior sessions may have recorded
+5. **Auto-memory, only if available.** Prior sessions may have recorded
    brand context in a `project_brand_context.md` memory entry. If
-   auto-memory is unavailable or holds no such entry, skip to source 5.
-5. **Ask the user ONE targeted question** when sources 1–4 leave a
+   auto-memory is unavailable or holds no such entry, skip to source 6.
+6. **Ask the user ONE targeted question** when sources 1–5 leave a
    specific decision ambiguous. Ask it at the moment the decision is
    being made, not upfront as a questionnaire. Example: "I'm about to
    pick motion durations — is this product used in rapid trading-style

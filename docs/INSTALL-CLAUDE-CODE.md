@@ -154,6 +154,8 @@ Run anytime to detect and fix documentation drift:
 
 Detects: migration counter drift, missing docs for new components, stale trees, broken rule paths. Use `--fix-all` for automatic fixing.
 
+Before you end a UI session, run `/superkit-evolve design` in that same session: it lists the design decisions you made by correcting Claude (what you said, edited or rejected), proposes each as a rule with its reason, and writes the ones you accept to `DESIGN.md`. The frontend-ui reviewers read that file as documented decisions.
+
 The `evolve-check` hook also runs at session start (every 24h) and suggests `/superkit-evolve` if drift is detected.
 
 ## Updating

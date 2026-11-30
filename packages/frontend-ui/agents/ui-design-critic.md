@@ -1,7 +1,7 @@
 ---
 name: ui-design-critic
 description: "Holistic design critique of 2D UI, NOT a code reviewer — judges whether a surface feels designed or reads as AI-template output; complements the specialists (typography / color / motion / interaction). Dispatch when the user asks for a critique, design review, holistic review, aesthetic audit, impression, or 'does this feel designed'; when a major new UI surface was built (new page, new major component system, new landing section); when 5+ UI files changed in one task; or when ui-reviewer routes a design-critique hand-off. Do NOT dispatch for bug fixes, single-component changes, or tiny polish passes (use the specialists), for backend / 3D / test code, or when the user wants a technical audit (dispatch ui-reviewer or a specialist instead)."
-tokens: 2733
+tokens: 2743
 model: opus
 tools: Read, Grep, Glob, Bash
 ---
@@ -23,7 +23,7 @@ Judge whether a 2D UI surface feels designed or generated, proving each judgment
 
 ## Phase 0 — Load Project Context
 
-Read if present, skip silently if absent: the task, `CLAUDE.md`/`AGENTS.md`, `README.md`, `docs/architecture/frontend-*.md`, design docs, a caller-supplied brief; `.claude/rules/ui-anti-patterns.md`, `frontend-design-aesthetics.md`, `spatial-and-layout.md`, `typography-guidelines.md` (absent → SKIPPED; checks resting on them are `package default`, at most SUGGESTION, except the reflex aggregate); token sources (`tailwind.config.*`, `@theme`, `tokens.*`, `theme.*`, global CSS).
+Read if present, skip silently if absent: the task, `CLAUDE.md`/`AGENTS.md`, `DESIGN.md` (recorded design decisions), `README.md`, `docs/architecture/frontend-*.md`, design docs, a caller-supplied brief; `.claude/rules/ui-anti-patterns.md`, `frontend-design-aesthetics.md`, `spatial-and-layout.md`, `typography-guidelines.md` (absent → SKIPPED; checks resting on them are `package default`, at most SUGGESTION, except the reflex aggregate); token sources (`tailwind.config.*`, `@theme`, `tokens.*`, `theme.*`, global CSS).
 
 ## Phase 1 — Scope
 

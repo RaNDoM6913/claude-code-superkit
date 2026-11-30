@@ -1,7 +1,7 @@
 ---
 name: ui-motion-reviewer
 description: "Read-only motion review of 2D UI source; one Before/After/Why table. Dispatch when a transition, @keyframes, animation, useSpring, AnimatePresence, or motion.*/m.* block was added or modified; when hover motion, a hold-to-confirm or a custom drag or swipe gesture was added or changed; when a new cubic-bezier or named easing token was introduced; when the user asks about animation, motion, transitions, easing, duration, or springs while UI files are active; or when ui-reviewer routes a motion hand-off. Do NOT dispatch for backend code, tests, or 3D/WebGL code (R3F and GSAP scroll-scrub belong to frontend-3d)."
-tokens: 4046
+tokens: 4056
 model: opus
 tools: Read, Grep, Glob, Bash
 ---
@@ -22,7 +22,7 @@ You review 2D UI motion with the 4-question framework of `.claude/rules/motion-a
 
 ## Phase 0 — Load Project Context
 
-Read if present, skip silently if absent: `CLAUDE.md` or `AGENTS.md`; `docs/architecture/frontend-*.md`, design or motion docs; `.claude/rules/motion-and-animation.md`, `ui-anti-patterns.md` (absent → SKIPPED), `gsap-conventions.md` (frontend-3d boundary); manifest and lockfile (motion libraries); token sources (`tailwind.config.*`, CSS custom properties, `tokens.*`, `theme.*`).
+Read if present, skip silently if absent: `CLAUDE.md` or `AGENTS.md`; `DESIGN.md` (recorded design decisions); `docs/architecture/frontend-*.md`, design or motion docs; `.claude/rules/motion-and-animation.md`, `ui-anti-patterns.md` (absent → SKIPPED), `gsap-conventions.md` (frontend-3d boundary); manifest and lockfile (motion libraries); token sources (`tailwind.config.*`, CSS custom properties, `tokens.*`, `theme.*`).
 Establish from the task or `file:line`, else ASSUMED: motion decisions; exposure band per element; the reduced-motion mechanism.
 Bands, durations and curves come from the installed rule, never memory. Rule absent → findings resting on it are `package default`, at most SUGGESTION, fixed with project tokens; user failures keep their severity.
 

@@ -460,7 +460,7 @@ The hooks and agents are advisory (exit 0 always). False positives are expected 
 | `transition: all` on a hover with `duration-100` where the performance hit is imperceptible | Hook is pattern-based, not cost-based | Specify `transition-colors` / `transition-transform` explicitly -- usually improves the code anyway. Or `CLAUDE_DISABLE_UI_ANIM_CHECK=1` |
 | 3+ `hsl()` declarations in a file that is intentionally kept legacy | Hook flags the pattern to nudge OKLCH migration | Ignore -- the hook is a nudge, not a blocker. Or opt out |
 | `ui-design-critic` calls a diff "AI-template default" when the project *is* a deliberate shadcn-flavoured starter | Critic judges the gestalt, not intent | Respond with the stated aesthetic direction -- the critic documents the user's rebuttal and moves on. Don't opt out; use the feedback to decide whether to commit further to the shadcn direction or diverge |
-| `ui-typography-reviewer` flags a "reflex font" the project chose on purpose | The decision is not documented, so the package rule applies (WARNING, never CRITICAL) | Add a one-line font decision to `CLAUDE.md`. The agent reads it in Phase 0 and reports no finding |
+| `ui-typography-reviewer` flags a "reflex font" the project chose on purpose | The decision is not documented, so the package rule applies (WARNING, never CRITICAL) | Add a one-line font decision to `CLAUDE.md` or `DESIGN.md` (`/superkit-evolve design` records the corrections you made in a session). The agent reads both in Phase 0 and reports no finding |
 
 Rule of thumb: **the hooks never block; the agents cite sources**. A false positive costs you one line in `CLAUDE.md` or one env var, not a re-architecture.
 

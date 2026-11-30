@@ -124,6 +124,10 @@ Files in this package that draw on this source:
   "Counts and dates" lines, from the `mobile-native` skill and
   `ui-cheatsheet.md`.
 
+Outside this package the same source informs the design mode of
+`packages/core/commands/superkit-evolve.md` (the `learn-taste` skill) and the
+worst-case data scenario of the GAN agents (the `break-ui` skill).
+
 All wording, structure and severity rules are our own; no prose was copied
 (a few short example strings, such as "1 members", match the source's). Unlike section 2 (an earlier repository without a license), this
 source is MIT-licensed, so material may be adapted with this attribution.

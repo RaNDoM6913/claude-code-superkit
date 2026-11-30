@@ -1,12 +1,12 @@
 ---
-description: Incremental documentation update — detect drift, fix stale docs, add missing coverage
-argument-hint: "[--fix-all]"
+description: Incremental documentation update — detect drift, fix stale docs, add missing coverage; `design` records this session's design corrections in DESIGN.md
+argument-hint: "[--fix-all | design]"
 allowed-tools: Read, Write, Edit, Bash, Glob, Grep, Agent
 ---
 
 # Superkit Evolve — Incremental Documentation Update
 
-Detect what is outdated or missing in the documentation of a project already using superkit, then fix it. Six drift checks → report → confirmed fixes → verified commit.
+Detect what is outdated or missing in the documentation of a project already using superkit, then fix it. Six drift checks → report → confirmed fixes → verified commit. `design` mode is separate: it records the design decisions of the current session.
 
 ## Mode
 
@@ -16,12 +16,13 @@ $ARGUMENTS
 |-----------|------|----------|
 | (empty) | interactive | Report issues in Step 7, ask before fixing |
 | `--fix-all` | automatic | Print the Step 7 scan block, skip the prompt, fix everything except [UNKNOWN] |
+| `design` (also `--design`) | design capture | Run "Design mode" below instead of Steps 1–9 |
 
 ## Hard Rules
 
 1. Run ALL six checks (Steps 1–6) before reporting. A check whose command fails or whose value cannot be parsed records an **[UNKNOWN]** issue with the reason — never guess a value, never claim drift from an unparsed value.
 2. Interactive mode: fix NOTHING until the user confirms in Step 7.
-3. Touch only documentation and config: `docs/`, `CLAUDE.md`, `.claude/rules/`, `.claude/scripts/hooks/`. Never edit application source code.
+3. Touch only documentation and config: `docs/`, `CLAUDE.md`, `AGENTS.md`, `DESIGN.md`, `.claude/rules/`, `.claude/scripts/hooks/`. Never edit application source code.
 4. Canonical architecture doc names are the shipped template names (Step 2 table): `api-reference.md`, `frontend-state.md`, etc. Do not check for or generate other spellings.
 5. A fix counts as FIXED only after re-running the check that produced the issue and seeing it pass.
 6. Use the portable commands below as written — they run on both macOS and Linux. Do not substitute `grep -P` or `stat -f` variants.
@@ -215,6 +216,100 @@ Commit: a1b2c3d
 - `Found: 0` → table replaced by the line `No documentation drift detected.`
 - No fixes applied → `Commit: none`.
 
+## Design mode — `/superkit-evolve design`
+
+It turns the design decisions the user made by correcting you into written rules. It runs instead of Steps 1–9; the Output format and the Done checklist belong to the drift modes, and `--fix-all` has no effect here. Hard Rules 3 and 7 apply; the others are drift-only.
+
+Limits of this mode:
+
+- The only source is this conversation: what the user told you to change, changed themselves, or chose. Your own view of good design is not a source.
+- A reason is the user's or absent. You may offer a guess, labelled as one; an unconfirmed guess is never written.
+- An item is written only after the user accepts it (`yes` or its number).
+- Documentation only (Hard Rule 3): a decision that code could enforce is mentioned as a possible lint check, never implemented.
+
+### E1 — List the decisions
+
+One entry per decision, each with evidence you can show:
+
+| Evidence | Counts when |
+|----------|-------------|
+| The user's message | it changes or confirms how the UI looks, moves or reads. Quote it only if the text is still visible verbatim |
+| The user's edit to a file you wrote | the file differs from your last Write/Edit of it in this conversation, and not in a way a formatter, linter or hook produces (ordering, whitespace, quotes). Unsure who made it → ask |
+| An option they picked, an undo, a deletion of something you added | the rejected side is the decision |
+
+- Several messages homing in on one value ("tighter", "more", "that's it") are one entry: the final value.
+- A decision that survives only in a compaction summary is marked `(from summary)`, paraphrased without quotation marks, and listed for the user to confirm.
+- Not design decisions: misunderstandings of the request, the text or data of one particular screen, fixes to broken behavior.
+
+### E2 — Turn each into a rule
+
+1. **Reach.** Keep a decision only if it would matter on a screen that does not exist yet; otherwise it goes under "Not recorded". Phrase it for the kind of element it concerns ("Buttons and inputs share `--radius-sm`"), not the one place it came up ("the Save button is square"), and no wider than the user's words support. Reach unclear → ask in the report.
+2. **Precision.** Use the project's own token names and values, and state it as a requirement unless the user framed it as taste. Check it alone: a reader with only this line must not be able to reproduce what the user rejected — if they could, name the token, the number or the case it excludes.
+3. **Reason.** The user's, in their words. None given → your guess, labelled `(your guess)`.
+4. **Existing guidance.** Search `DESIGN.md`, `CLAUDE.md`/`AGENTS.md` and `.claude/rules/` for the same subject, then tag the item:
+   - `[NEW]` — nothing covers it.
+   - `[TIGHTEN]` — a line already says it and did not hold: propose a stricter line to replace it where it stands.
+   - `[CLASH]` — a line says the opposite: list both sides; accepting the item keeps the new one, which replaces the old line where it stands.
+
+   A file under `.claude/rules/` is never edited here (often superkit-shipped and auto-updated): the stricter or new rule goes to `DESIGN.md`, naming the `file:line` it overrides.
+
+### E3 — Report, then wait
+
+```
+🎨 superkit-evolve design — 4 decisions found
+
+  1. [NEW]     Buttons and inputs share `--radius-sm`; no pill-shaped buttons
+               reason: "pills next to square inputs look like two products" (user)
+               evidence: "not a pill — square the corners like the inputs"
+               → DESIGN.md § Components
+  2. [NEW]     Form rows use `gap-3`
+               reason: (your guess) the wider gap pushed the form below the fold
+               evidence: user edit, SettingsForm.tsx: `gap-6` → `gap-3`
+               → DESIGN.md § Layout
+  3. [TIGHTEN] CLAUDE.md:41 "prefer off-white backgrounds" → "Page backgrounds are never `#fff`: use `--surface-0`"
+               evidence: "no pure white — I said this last time"
+               → CLAUDE.md:41, replaced in place
+  4. [CLASH]   CLAUDE.md:12 "cards have a 1px border" vs new "cards use `shadow-sm`, no border"
+               evidence: user deleted the border you added to PlanCard.tsx
+               → accepting 4 replaces CLAUDE.md:12 with the new rule
+
+Not recorded: hero headline wording (one screen)
+Could be linted: 3 — a rule banning `#fff` backgrounds
+
+Record? [yes / item numbers / no] — confirm or replace each "(your guess)" in the same reply
+```
+
+Nothing found → say so in one line and stop; zero is a valid result (Hard Rule 7).
+
+| Reply | Action |
+|-------|--------|
+| `yes` | record every item |
+| item numbers | record those; drop the rest |
+| `no` | record nothing |
+| a guessed reason confirmed or replaced | use the user's version |
+| an accepted item whose guess got no answer | record the rule without a reason line |
+| anything else | ask once more; still unclear → treat as `no` |
+
+### E4 — Write
+
+`DESIGN.md` lives at the project root, with sections Typography · Color · Layout · Components · Motion · Interaction · Writing. Create the file or a section when missing; a `DESIGN.md` that already has its own structure keeps it — use its sections and entry style.
+
+```md
+## Components
+
+- Buttons and inputs share `--radius-sm`; no pill-shaped buttons.
+  - Reason: pills next to square inputs look like two products.
+  - From: user, 2026-11-30 — "not a pill — square the corners like the inputs"
+```
+
+- `From:` = the date (`date +%F`) and the evidence.
+- `[TIGHTEN]` and `[CLASH]` replace the old line where it stands (`CLAUDE.md`, `AGENTS.md` or `DESIGN.md`), in that file's own style; only `DESIGN.md` entries carry `Reason:` and `From:`.
+- When neither `CLAUDE.md` nor `AGENTS.md` mentions `DESIGN.md`, offer one line for `CLAUDE.md` (for `AGENTS.md` when it is the only one) — `UI work starts from DESIGN.md: this project's recorded design decisions.` — and add it only if the user agrees.
+
+Finish by showing what was written: `git diff -- <changed files>` for tracked files; for a new or untracked file, or outside a git repository, print the written entries. Do not commit unless the user asks.
+
+Done when: only accepted items were written, each `DESIGN.md` entry with its `From:` line, and the result was shown.
+
 ## Done ONLY when
 
 - [ ] All six checks (Steps 1–6) ran; command failures recorded as [UNKNOWN], not guessed.
@@ -229,3 +324,6 @@ Commit: a1b2c3d
 - Docs and config only — never application source code.
 - FIXED means the originating check was re-run and passes; then commit, sha in the report.
 - Canonical doc names come from the Step 2 table (`api-reference.md`, `frontend-state.md`).
+- `design` mode stands apart from the lines above: only the user's decisions from this conversation, no unconfirmed reason, nothing written before the user accepts it.
+
+*Design mode: ideas adapted from `emilkowalski/skills` (MIT, Emil Kowalski).*

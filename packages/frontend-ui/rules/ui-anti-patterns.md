@@ -1,7 +1,7 @@
 ---
 name: ui-anti-patterns
 description: "Explicit rejection list — banned fonts, banned color patterns, banned layout templates, banned motion patterns. The 'what not to do' companion to the positive design rules. Auto-loaded when editing UI files."
-tokens: 2604
+tokens: 2610
 alwaysApply: false
 paths:
   - "**/*.tsx"
@@ -23,9 +23,10 @@ say what TO do — this file catches the reflexes before they ship.
 
 ## Hard rules
 
-1. **Every ban in this file is absolute.** ONE occurrence of any banned
-   pattern = fix it before shipping. There is no acceptable count of
-   banned patterns.
+1. **Every ban in this file is absolute** unless the project documents
+   the choice (`CLAUDE.md`, `DESIGN.md`); accessibility bans never
+   yield. ONE occurrence of any banned pattern = fix it before
+   shipping. There is no acceptable count of banned patterns.
 2. **The "3 or more" threshold in the reflex audit below controls only
    how reviewers aggregate findings** (one CRITICAL vs individual
    findings). It never licenses shipping 1–2 banned patterns — rule 1

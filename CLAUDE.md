@@ -215,7 +215,7 @@ The `superkit-integrity.md` rule (alwaysApply) and `superkit-counts-verify.sh` h
 | `packages/core/rules/documentation.md` | 4-layer doc enforcement rule (rule + auto-commands + BLOCKING hook + Stop) |
 | `packages/core/commands/dev.md` | 16-phase always-on dev orchestrator with pseudocode + sprint contract + evaluator + plan-checker + goal-verifier + critic gates |
 | `packages/core/commands/superkit-init.md` | Intelligent project setup — scan, generate docs, configure rules |
-| `packages/core/commands/superkit-evolve.md` | Incremental documentation drift detection and fix |
+| `packages/core/commands/superkit-evolve.md` | Incremental documentation drift detection and fix; `design` mode records a session's design corrections in `DESIGN.md` |
 | `packages/core/commands/workflow.md` | Workflow templates: bugfix, hotfix, spike, refactor, dep-upgrade, security-audit |
 | `packages/core/commands/review.md` | Double-verification review with --comment flag |
 | `packages/frontend-3d/README.md` | Frontend 3D package — agents, hooks, skills, rules, commands for GSAP/Three.js/R3F |

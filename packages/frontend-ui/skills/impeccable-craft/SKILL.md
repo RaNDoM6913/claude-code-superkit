@@ -1,7 +1,7 @@
 ---
 name: impeccable-craft
 description: Opt-in shape-then-build flow for creating a UI from scratch — gather brand context, commit to an aesthetic direction, then run the 4-stage craft cycle (Shape → Refine → Implement → Polish); invoke only when explicitly asked to craft a UI from scratch or use the impeccable approach.
-tokens: 1907
+tokens: 1943
 user-invocable: true
 license: Apache-2.0 (based on portions of pbakaus/impeccable — see https://github.com/RaNDoM6913/claude-code-superkit/blob/main/packages/frontend-ui/NOTICE.md)
 ---
@@ -57,8 +57,10 @@ Before writing any code:
 1. **Gather brand context** per the "Before writing any UI: gather
    design context" section of `frontend-design-aesthetics.md`
    (audience, use cases, brand tone; source order: prompt →
-   `CLAUDE.md`/`README.md` → `docs/architecture/frontend-*.md` →
-   auto-memory → one targeted question). If `CLAUDE.md` gives no
+   `CLAUDE.md`/`README.md` → `DESIGN.md` →
+   `docs/architecture/frontend-*.md` → auto-memory → one targeted
+   question). A brief that contradicts `DESIGN.md` is raised at
+   Check-in 1, never applied silently. If `CLAUDE.md` gives no
    signal and auto-memory has no `project_brand_context.md`, ask ONE
    question: "In one sentence, what should this interface feel like?"
    Then proceed.
@@ -91,7 +93,8 @@ Stage 1 output — a short written brief the user can see, stating:
 - Type choices
 
 **Check-in 1:** confirm the brief with the user — "Building on this
-direction, OK to proceed?" — before Stage 2.
+direction, OK to proceed?" — before Stage 2, naming any conflict
+with `DESIGN.md`.
 
 ### Stage 2 — Refine
 

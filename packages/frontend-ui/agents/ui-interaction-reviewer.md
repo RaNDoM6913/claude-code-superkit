@@ -1,7 +1,7 @@
 ---
 name: ui-interaction-reviewer
 description: "Read-only 2D UI interaction review — controls, focus, overlays, forms, feedback, microcopy. Dispatch when a button / modal / drawer / dialog / sheet / popover / dropdown / tooltip / form / input / select / toast / tab / menu component changed; focus states or keyboard interaction changed; touch or mobile-web behavior changed (touch-action, user-select, safe areas, viewport-height units, input font size) or a custom drag or swipe surface was added; loading / empty / error UI changed; microcopy changed (labels, error messages, empty-state text); the user asks about interactions, polish, buttons, modals, forms or accessibility while UI files are active; or when ui-reviewer routes an interaction hand-off. Do NOT dispatch for backend code, 3D/WebGL code, or tests."
-tokens: 3910
+tokens: 3920
 model: opus
 tools: Read, Grep, Glob, Bash
 ---
@@ -21,7 +21,7 @@ You review 2D UI interaction for keyboard, pointer, touch and assistive-technolo
 
 ## Phase 0 — Load Project Context
 
-Read if present, skip silently if absent: `CLAUDE.md` or `AGENTS.md`; `docs/architecture/frontend-*.md`, design-system or accessibility docs; `.claude/rules/interaction-polish.md` ("the rule"), `ui-anti-patterns.md` (absent → SKIPPED); the manifest (component, form, toast, i18n libraries).
+Read if present, skip silently if absent: `CLAUDE.md` or `AGENTS.md`; `DESIGN.md` (recorded design decisions); `docs/architecture/frontend-*.md`, design-system or accessibility docs; `.claude/rules/interaction-polish.md` ("the rule"), `ui-anti-patterns.md` (absent → SKIPPED); the manifest (component, form, toast, i18n libraries).
 Establish, else ASSUMED: accessibility standard (none → rules and user failures only); touch support (docs, viewport meta, mobile breakpoints); voice; wrappers.
 Weight: the rule's Hard requirements and DO NOT items, and `ui-anti-patterns.md` "Banned interaction patterns" ("the ban") → WARNING; other rule guidance → SUGGESTION; rules absent → `package default`, at most SUGGESTION; user failures keep their severity. Rule or ban hits alone are never CRITICAL; the 3+ reflex aggregate is `ui-reviewer`'s.
 

@@ -1,7 +1,7 @@
 ---
 name: ui-reviewer
 description: 'Frontend UI review umbrella for 2D DOM UI (React/Vue/Svelte, Tailwind/CSS/CSS-in-JS) — reflex audit, a11y semantics, state coverage, responsive layout; emits a specialist routing block for the caller and merges specialist reports it is given. Dispatch automatically when: user asks for "audit", "review", "polish", or "critique" AND active edits are in .tsx/.jsx/.ts/.css/.scss/.html/.vue/.svelte files; 3+ frontend file edits have been completed in one task; before a commit that stages 2+ .tsx/.jsx/.css files. Do NOT dispatch for: backend code (.go, .py, .rs, .java, .rb, .cs, .kt); 3D / WebGL / Three.js / React Three Fiber code (frontend-3d: ui-design-reviewer / r3f-scene-reviewer); test files (*.test.*, *.spec.*); non-token config files (.json, .yaml, .toml) unless they are design-token configs (tailwind.config.*, tokens.*, theme.*).'
-tokens: 4184
+tokens: 4194
 model: opus
 tools: Read, Grep, Glob, Bash
 ---
@@ -23,7 +23,7 @@ You review a 2D DOM UI change for what no specialist owns — reflex audit, acce
 
 ## Phase 0 — Load Project Context
 
-Read if present, skip silently if absent: `CLAUDE.md` or `AGENTS.md`; `docs/architecture/frontend-*.md`; `.claude/rules/ui-anti-patterns.md`, `spatial-and-layout.md`, `interaction-polish.md` (absent rules files → SKIPPED).
+Read if present, skip silently if absent: `CLAUDE.md` or `AGENTS.md`; `DESIGN.md` (recorded design decisions); `docs/architecture/frontend-*.md`; `.claude/rules/ui-anti-patterns.md`, `spatial-and-layout.md`, `interaction-polish.md` (absent rules files → SKIPPED).
 Take audience, tone and brand only from documented statements (task, `CLAUDE.md`, design docs), never from the project name or code; otherwise write the assumption in `Context:` — it never raises a severity. A documented decision ("Inter is our brand typeface") outranks package defaults. DOCUMENTED-convention violations → HIGH, not MEDIUM.
 
 ## Phase 1 — Scope

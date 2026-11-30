@@ -104,6 +104,7 @@ Release archives and checksums: [v1.6.0 on GitHub](https://github.com/RaNDoM6913
 | Set up a new repo | `/superkit-init` |
 | Understand an unfamiliar codebase | `codebase-onboarding-engineer` agent |
 | Refresh docs after drift | `/superkit-evolve` |
+| Keep design corrections for future sessions | `/superkit-evolve design` |
 
 ## 🔄 How `/dev` Works
 
@@ -165,7 +166,7 @@ Release archives and checksums: [v1.6.0 on GitHub](https://github.com/RaNDoM6913
 | `/audit [--health]` | Up to 4 parallel auditors (frontend, backend, infra, security); `--health` = 9-check dashboard |
 | `/workflow <template>` | `bugfix` · `hotfix` · `spike` · `refactor` · `dep-upgrade` · `security-audit` |
 | `/superkit-init` | Scan the codebase → generate **filled** docs → configure rules with real paths |
-| `/superkit-evolve` | Detect and fix documentation drift |
+| `/superkit-evolve` | Detect and fix documentation drift; `design` saves the session's design corrections to `DESIGN.md` |
 | `/pair` | Pair programming: Driver, Navigator, TDD, Review, Debug |
 | `/security-scan` | AgentShield scan of `.claude/` (102 rules) |
 | `/commit` | Conventional commit with secret scanning |
