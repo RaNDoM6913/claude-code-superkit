@@ -1,7 +1,7 @@
 ---
 name: impeccable-craft
 description: Opt-in shape-then-build flow for creating a UI from scratch — gather brand context, commit to an aesthetic direction, then run the 4-stage craft cycle (Shape → Refine → Implement → Polish); invoke only when explicitly asked to craft a UI from scratch or use the impeccable approach.
-tokens: 1943
+tokens: 1954
 user-invocable: true
 license: Apache-2.0 (based on portions of pbakaus/impeccable — see https://github.com/RaNDoM6913/claude-code-superkit/blob/main/packages/frontend-ui/NOTICE.md)
 ---
@@ -137,7 +137,8 @@ starting the Stage 4 specialist reviews.
 
 ### Stage 4 — Polish
 
-Run every specialist review, in order:
+Run every specialist review — they are independent, so dispatch
+them in parallel:
 
 1. Dispatch `ui-typography-reviewer` on the type system.
 2. Dispatch `ui-color-reviewer` on the palette.

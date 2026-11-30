@@ -140,7 +140,7 @@ One more nuance: the umbrella marks a concern `covered inline` when it is trivia
 
 `impeccable-craft` is the one skill in this package and the only component that is not auto-dispatched. You invoke it explicitly with "use the impeccable approach" or "craft this UI from scratch." It runs a 4-stage shape-then-build flow.
 
-**Stage 1 — Shape.** Before any code. The skill gathers brand context (reads `CLAUDE.md`, `docs/architecture/`, asks one targeted question if signal is thin), then commits to three concrete brand-voice words (not "modern" or "elegant" — "warm, mechanical, opinionated" / "calm, clinical, careful" / "fast, dense, unimpressed"). It picks the "one memorable thing" — the single decision that makes this interface unforgettable. It drafts the palette and the type system using the rules. Output: a short written brief you approve before moving on.
+**Stage 1 — Shape.** Before any code. The skill gathers brand context (reads `CLAUDE.md`, `DESIGN.md`, `docs/architecture/`, asks one targeted question if signal is thin), then commits to three concrete brand-voice words (not "modern" or "elegant" — "warm, mechanical, opinionated" / "calm, clinical, careful" / "fast, dense, unimpressed"). It picks the "one memorable thing" — the single decision that makes this interface unforgettable. It drafts the palette and the type system using the rules. Output: a short written brief you approve before moving on.
 
 **Stage 2 — Refine.** Build the design-token file (CSS variables or Tailwind config). Pick the component library. Sketch key layouts at a primitive level — no styling polish, just structure. Check composition and hierarchy before committing to details.
 

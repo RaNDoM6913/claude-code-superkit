@@ -63,7 +63,7 @@ All agents use `model: opus`. Output follows the standard format: `[SEVERITY/CON
 | `ui-edge-case-reviewer` | A component rendering user, API or locale data (row, card, table, count, badge, avatar) added or changed; number / date / plural / initials / truncation logic changed; "stress-test / edge cases / worst case"; routed by `ui-reviewer` | Backend, 3D/WebGL, tests; untranslated static copy; type scale, motion, focus, contrast | Value map with limits from schema / DB / API types (or `NOT FOUND`); plausible worst cases per value: long, short and non-Latin text, 0 / 1 / huge counts and plurals, translations, empty and huge lists, dates, missing media and optional fields | Fix per break with `file:line`; truncate-vs-wrap style choices as Open Questions; render checks as `needs verification` |
 | `ui-design-critic` | "critique / design review / holistic review / aesthetic audit / impression / does this feel designed"; major new UI surface (page, landing section, component system); 5+ UI files changed | Bug fixes, single-component changes, tiny polish passes; backend; 3D; tests; technical-audit requests (use `ui-reviewer` instead) | Articulate aesthetic direction in ONE sentence; scaled 11-item reflex audit (0 hits = commitment, 5+ = generated); composition & rhythm, hierarchy, conceptual coherence, memorability | -- (gestalt-level; does not produce file:line findings -- narrative format) |
 
-Every agent's Phase 0 reads `CLAUDE.md`, `docs/architecture/frontend-*.md`, and `.claude/rules/*` before reviewing -- findings are citations back to specific rule sections, not edicts.
+Every agent's Phase 0 reads `CLAUDE.md`, `DESIGN.md`, `docs/architecture/frontend-*.md`, and `.claude/rules/*` before reviewing -- findings are citations back to specific rule sections, not edicts.
 
 ---
 
@@ -84,7 +84,7 @@ All 7 rules share the same `paths` scope (UI files only) and `alwaysApply: false
 | Variation creates rhythm | Identical padding, identical cards |
 | Motion has a purpose or does not exist | Decoration-only animation on 100×/day actions |
 
-Also documents the "gather design context" procedure: infer product type / audience / brand voice from `CLAUDE.md` + `docs/architecture/` + auto-memory before writing UI code. Ask ONE targeted mid-task question only if a specific decision is genuinely ambiguous -- never an upfront 5-question survey.
+Also documents the "gather design context" procedure: infer product type / audience / brand voice from `CLAUDE.md` + `DESIGN.md` + `docs/architecture/` + auto-memory before writing UI code. Ask ONE targeted mid-task question only if a specific decision is genuinely ambiguous -- never an upfront 5-question survey.
 
 ### 2. `typography-guidelines.md` -- fonts, scale, loading
 
@@ -141,7 +141,7 @@ Explicit bans: nested cards, everything-wrapped-in-cards, identical-card-grid te
 
 **Scope:** UI files. **Purpose:** the 4-question animation decision framework, custom easing constants, duration table, springs vs duration, hover and gesture motion, reduced motion. **Enforcement:**
 
-The 4 questions in order: (1) should this animate at all? [frequency-of-exposure table]; (2) what is the purpose? [spatial consistency / state indication / explanation / feedback / preventing jarring change -- if none apply, remove it]; (3) what easing? [decision flow: entering/exiting → `ease-out`; on-screen morph → `ease-in-out`; hover → `ease`; marquee → `linear`; `ease-in` is CRITICAL on UI]; (4) how long? [duration table below].
+The 4 questions in order: (1) should this animate at all? [frequency-of-exposure table]; (2) what is the purpose? [spatial consistency / state indication / explanation / feedback / preventing jarring change -- if none apply, remove it]; (3) what easing? [decision flow: entering/exiting → `ease-out`; on-screen morph → `ease-in-out`; hover → `ease`; marquee → `linear`; `ease-in` is a WARNING on UI]; (4) how long? [duration table below].
 
 Ships 4 canonical cubic-beziers (see Motion reference section). Springs are for drag/momentum/interruptible; duration is for simple state transitions. `prefers-reduced-motion` is required, not optional. A "Pointer and gestures" section covers hover motion kept inside a hover media query (a DO NOT item when it is not), hold-to-confirm timing (linear fill, fast release, confirmed from a timer) and hand-written drags (pointer capture once the drag starts, one pointer, no transition while dragging, dismissal on a fast flick).
 
@@ -312,7 +312,7 @@ Ask these in order, before writing any animation:
 | Page transition (SPA) | 300–500ms |
 | Marketing explainer / onboarding demo | 500–2000ms+ |
 
-Keep UI animations under 300ms by default. Anything over 500ms on non-marketing UI is CRITICAL. A 180ms dropdown feels faster than a 400ms one even if both complete "in time".
+Keep UI animations under 300ms by default. The motion reviewer reports a duration above its element's range, or above 300ms on an unlisted non-explanatory transition, as a WARNING. A 180ms dropdown feels faster than a 400ms one even if both complete "in time".
 
 ---
 
@@ -378,7 +378,7 @@ Patterns grepped: Fraunces, Newsreader, Lora (with word-boundary), Crimson (with
 
 Gather brand context (per `frontend-design-aesthetics.md` Phase 0) and produce a written brief before any code:
 
-1. Audience + use context (read from `CLAUDE.md` + `docs/architecture/*` + auto-memory; ask ONE question only if ambiguous).
+1. Audience + use context (read from `CLAUDE.md` + `DESIGN.md` + `docs/architecture/*` + auto-memory; ask ONE question only if ambiguous).
 2. 3 concrete brand-voice words (not "modern" / "elegant" -- concrete: "warm, mechanical, opinionated" / "calm, clinical, careful" / "fast, dense, unimpressed").
 3. **The one memorable thing** -- the single decision that makes this interface unforgettable. Without this, the design drifts to default.
 4. Constraints: framework, performance, accessibility, browser support, reduced-motion default.
@@ -462,16 +462,18 @@ The hooks and agents are advisory (exit 0 always). False positives are expected 
 | `ui-design-critic` calls a diff "AI-template default" when the project *is* a deliberate shadcn-flavoured starter | Critic judges the gestalt, not intent | Respond with the stated aesthetic direction -- the critic documents the user's rebuttal and moves on. Don't opt out; use the feedback to decide whether to commit further to the shadcn direction or diverge |
 | `ui-typography-reviewer` flags a "reflex font" the project chose on purpose | The decision is not documented, so the package rule applies (WARNING, never CRITICAL) | Add a one-line font decision to `CLAUDE.md` or `DESIGN.md` (`/superkit-evolve design` records the corrections you made in a session). The agent reads both in Phase 0 and reports no finding |
 
-Rule of thumb: **the hooks never block; the agents cite sources**. A false positive costs you one line in `CLAUDE.md` or one env var, not a re-architecture.
+Rule of thumb: **the hooks never block; the agents cite sources**. A false positive costs you one line in `CLAUDE.md` or `DESIGN.md` or one env var, not a re-architecture.
 
 ---
 
 ## Attribution
 
-Rules, anti-pattern lists, and the `craft` methodology in this package are adapted from two sources:
+Rules, anti-pattern lists, and the `craft` methodology in this package are adapted from three sources:
 
 - **[Impeccable](https://github.com/pbakaus/impeccable)** by Paul Bakaus and contributors (Apache License 2.0) -- itself derived from [Anthropic's `frontend-design` skill](https://github.com/anthropics/skills/tree/main/skills/frontend-design). The `reflex_fonts_to_reject` list, banned color patterns, banned layout templates, typography reference, color reference, spatial design, UX writing, and the Shape → Refine → Implement → Polish flow are adapted from Impeccable's reference documents. See `packages/frontend-ui/NOTICE.md` for the table of per-file provenance and the Apache-2.0 notice.
 
 - **[Emil Kowalski's design engineering skill](https://emilkowal.ski/skill)** -- ideas only, all prose independently written. Incorporated: duration tables (buttons 100–160ms, tooltips 125–200ms, dropdowns 150–250ms, modals 200–500ms), the 4 canonical `cubic-bezier` constants, the 4-question Animation Decision Framework structure, the Before/After/Why markdown output convention, and the modal-vs-popover `transform-origin` distinction. Emil's repository had no LICENSE file at the time this package was authored, so his prose has NOT been copied -- only factual content and methodology patterns, which are not copyrightable. If Emil adds a permissive LICENSE later, this attribution can be updated to permit direct prose quotation.
+
+- **[emilkowalski/skills](https://github.com/emilkowalski/skills)** by Emil Kowalski (MIT License) -- ideas only, all prose independently written. Incorporated: the worst-case data approach of `ui-edge-case-reviewer`; the pointer, gesture, touch and mobile-web checks of the motion and interaction reviewers and the matching rule sections; the measure and tracking checks of the typography reviewer; the design mode of `/superkit-evolve`. See `packages/frontend-ui/NOTICE.md` section 3.
 
 Parent superkit is MIT; Impeccable-derived material is Apache-2.0. See `packages/frontend-ui/NOTICE.md` for the full per-file attribution table.
