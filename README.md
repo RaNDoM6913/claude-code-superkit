@@ -56,13 +56,13 @@ AgentShield (102 rules), a red/blue adversarial audit and a guard against hijack
 **Claude Code** (Node.js 18+, macOS / Linux / Windows), from your project:
 
 ```bash
-npx claude-code-superkit@1.6.0
+npx claude-code-superkit@1.6.1
 ```
 
 **Codex CLI only** — no Claude files are written:
 
 ```bash
-npx claude-code-superkit@1.6.0 --codex-only
+npx claude-code-superkit@1.6.1 --codex-only
 ```
 
 Then open Claude Code and run **`/superkit-init`**. It scans your code and writes a filled-in `CLAUDE.md`, architecture docs, project trees and rules with your real paths.
@@ -90,7 +90,7 @@ bash setup.sh --defaults                               # non-interactive (CI)
 
 **Staying current:** a SessionStart hook updates unmodified superkit files and reports the ones you customized. Run `/superkit-evolve` to fix documentation drift.
 
-Release archives and checksums: [v1.6.0 on GitHub](https://github.com/RaNDoM6913/claude-code-superkit/releases/tag/v1.6.0) · [npm](https://www.npmjs.com/package/claude-code-superkit/v/1.6.0) · [Detailed install guide](docs/INSTALL-CLAUDE-CODE.md)
+Release archives and checksums: [v1.6.1 on GitHub](https://github.com/RaNDoM6913/claude-code-superkit/releases/tag/v1.6.1) · [npm](https://www.npmjs.com/package/claude-code-superkit/v/1.6.1) · [Detailed install guide](docs/INSTALL-CLAUDE-CODE.md)
 
 </details>
 
@@ -173,26 +173,28 @@ Release archives and checksums: [v1.6.0 on GitHub](https://github.com/RaNDoM6913
 
 All 16 commands with flags and examples: **[Chapter 1](docs/guide/01-getting-started.md)**.
 
-## 🆕 What's New in v1.6.0
+## 🆕 What's New in v1.6.1
 
 > [!TIP]
-> **Codex agent refresh by GPT-6.2 Astra** — and the two model families now check each other. Astra cross-checked the Claude layer (21 findings, all fixed); Claude reviewed Astra's Codex work.
+> **The frontend UI reviewers now check worst-case data, touch and pointer input** — and `/superkit-evolve` can record the design decisions a session produced. Several of these ideas are adapted from [emilkowalski/skills](https://github.com/emilkowalski/skills) (MIT).
 
-- 🛠️ **Merge keeps your settings** — re-running the installer no longer overwrites `.claude/settings.json`; `--profile` really applies.
-- 🪝 **Stack hooks fire on edits again** — Go, TypeScript, ruff, cargo and frontend hooks were wired to `Bash` and never ran after Edit/Write.
-- 📏 **Rules are really path-scoped** — 14 rules used a key Claude Code ignores and loaded for every task.
-- 🧭 **Sharper commands** — `/review` never reports an empty diff as clean, `/lint` without `--fix` writes nothing.
+- 🧪 **New `ui-edge-case-reviewer`** — traces long, short and non-Latin text, 0 / 1 / huge counts, missing media and optional fields through your UI code, against the limits your schema and API actually set. It is the 57th Claude agent.
+- 👆 **Touch and pointer reviews** — the motion and interaction reviewers check hover motion on touch, drag and hold gestures, text inputs under 16px, `100vh` app shells and `touch-action`; the motion and interaction rules carry the same guidance.
+- 📝 **`/superkit-evolve design`** — turns the design corrections you made in a session into rules in `DESIGN.md`, and writes nothing until you confirm. The frontend-ui reviewers read `DESIGN.md` as documented decisions.
+- 🎯 **GAN harness** — plans include a worst-case data scenario, and `gan-evaluator` never passes a run that broke its scope.
 
 <details>
-<summary><b>Everything in v1.6.0</b></summary>
+<summary><b>Everything in v1.6.1</b></summary>
 
 <br>
 
-- 🤖 **Codex (GPT-6.2 Astra, xhigh):** 53 native roles and the review, dev, test, lint and audit workflows carry the v1.5.4 Claude fixes (G10: 46 adopted, 7 kept); a shared side-effect procedure; local-only Go, Rust, Maven and Gradle commands. New installs select `gpt-6.2-astra / high`; existing Codex configs are preserved.
-- 🔄 **Updater covers every package:** frontend-ui, frontend-3d and extras now update under the pristine/preserve rule; the meta file is parsed, not sourced; one ui-reviewer variant, never downgraded.
-- 🧭 **`/review` and `/dev`** resolve base and head per target, read PRs from the PR, and dispatch the specialists reviewers name on `Specialist follow-up:` lines.
-- 🧪 **Safer agents:** `GONOPROXY=none` on Go commands, `RUSTUP_AUTO_INSTALL=0 cargo --offline`, go-reviewer reports side effects; eight Go reference facts corrected.
-- ✅ **Verification:** 188 product tests, 16 core-hook suites, a 74-check updater suite, 79 mirror invariants and 28 stop-hook cases pass.
+- 🧪 **`ui-edge-case-reviewer`:** read-only review of what your UI does with extreme data; a limit that cannot be found in the code is reported as `NOT FOUND`, never invented. The `ui-reviewer` umbrella routes to it, and `impeccable-craft` dispatches it for components that render user, API or locale data.
+- 🎞️ **Motion and interaction:** `ui-motion-reviewer` gains a Pointer and gestures area; `ui-interaction-reviewer` gains touch and mobile web. The rules gain the matching sections, including "Counts and dates". An ungated hover move or scale is now a WARNING from the motion reviewer when the rule is installed (it was a SUGGESTION). Mobile-browser behavior is reported as `needs verification`, not asserted.
+- 🔤 **`ui-typography-reviewer`:** line length and tracking checks now follow what each text role actually receives, including inherited `em` tracking and `ch` caps declared on a wrapper.
+- 🖼️ **`DESIGN.md`:** `/superkit-evolve design` lists your corrections as `[NEW]`, `[TIGHTEN]` or `[CLASH]` items and writes only the ones you confirm; the seven frontend-ui reviewers and `impeccable-craft` read the file, and the aesthetics rule ranks it above the package defaults.
+- 🎯 **GAN harness:** `gan-planner` adds a worst-case data scenario, `gan-generator` enters those values at full length, and `gan-evaluator` re-checks the cited limits. Any scope violation rules out PASS.
+- 📖 **Docs:** the README below the header is restructured with collapsible reference sections; the frontend-ui docs match what the agents report; the credits name the MIT-licensed `emilkowalski/skills` source.
+- 🔢 **Counts:** Claude agents 56 → 57; commands, hooks, skills and rules are unchanged.
 
 Full history: [CHANGELOG](CHANGELOG.md) · [all releases](https://github.com/RaNDoM6913/claude-code-superkit/releases)
 
@@ -262,7 +264,7 @@ Credits: [Impeccable](https://github.com/pbakaus/impeccable) (Apache-2.0) · [Em
 | Rules | 19 shipped (7 core + 2 stack + 3 frontend-3d + 7 frontend-ui) + 1 internal | 1 file (`packages/codex/rules/default.rules` — approval policy DSL) |
 | Subagent dispatch | Agent tool | spawn_agent |
 
-- **Install / update:** `npx claude-code-superkit@1.6.0 --codex-only` from your project. Re-runs update unmodified skills with backups and keep anything you customized.
+- **Install / update:** `npx claude-code-superkit@1.6.1 --codex-only` from your project. Re-runs update unmodified skills with backups and keep anything you customized.
 - **Safety:** the installer grants no hook trust; review the hook definition through `/hooks`. Handlers run no project scripts and contact no services. POSIX only.
 - **How the roles were made:** Astra-authored native instructions, compared against the Claude rework in records [G1](docs/superpowers/migrations/astra-native/evidence/GPT-claude-parity-G1-2026-11-10.md) · [G2–G6](docs/superpowers/migrations/astra-native/evidence/GPT-claude-parity-G2-G6-2026-11-10.md) · [G7–G9](docs/superpowers/migrations/astra-native/evidence/GPT-claude-parity-G7-G9-2026-11-15.md) · [G10](docs/superpowers/migrations/astra-native/evidence/GPT-claude-parity-G10-2026-11-18.md).
 
