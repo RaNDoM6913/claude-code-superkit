@@ -84,15 +84,15 @@
   "git": {
     "source": "https://api.github.com/repos/RaNDoM6913/claude-code-superkit/traffic/clones",
     "coverage_start": "2026-10-19",
-    "data_through": "2026-12-02",
+    "data_through": "2026-12-03",
     "history_before_coverage_start": "unavailable",
-    "total_recorded_clones": 2419,
+    "total_recorded_clones": 2439,
     "unobserved_ranges": [],
     "last_api_window": {
-      "start": "2026-11-19",
-      "end": "2026-12-02",
-      "total_clones": 886,
-      "unique_cloners": 279
+      "start": "2026-11-20",
+      "end": "2026-12-03",
+      "total_clones": 818,
+      "unique_cloners": 260
     },
     "daily_clones": {
       "2026-10-19": 7,
@@ -139,10 +139,11 @@
       "2026-11-29": 58,
       "2026-11-30": 68,
       "2026-12-01": 19,
-      "2026-12-02": 71
+      "2026-12-02": 71,
+      "2026-12-03": 20
     },
     "unique_cloners": {
-      "total": 908,
+      "total": 922,
       "method": "unique cloners of the first saved API window plus the sum of daily unique cloners for each later UTC date; people active on several periods are counted once per period, so this is an upper bound on distinct people",
       "base_period": {
         "start": "2026-10-19",
@@ -181,7 +182,8 @@
         "2026-11-29": 30,
         "2026-11-30": 33,
         "2026-12-01": 9,
-        "2026-12-02": 33
+        "2026-12-02": 33,
+        "2026-12-03": 14
       },
       "unobserved_daily_uniques": "Dates before 2026-11-02 were saved only as one window aggregate; daily uniques for them are unavailable."
     }
@@ -715,6 +717,28 @@
       "npm_added": 46,
       "git_added": 0,
       "unique_added": 0,
+      "corrections_to_saved_days": [],
+      "release_archives_previous": 32,
+      "release_archives_total": 32,
+      "notes": "Automated refresh (update_counters.py). Full npm history 2026-10-16..2026-12-02 re-compared; Git clones window re-checked; unfinished UTC day 2026-12-04 not saved."
+    },
+    {
+      "checked_on": "2026-12-04",
+      "kind": "incremental",
+      "previous_npm_total": 1089,
+      "npm_total": 1089,
+      "previous_git_total": 2419,
+      "git_total": 2439,
+      "previous_unique_total": 908,
+      "unique_total": 922,
+      "npm_data_through": "2026-12-02",
+      "git_data_through": "2026-12-03",
+      "new_dates": [
+        "2026-12-03"
+      ],
+      "npm_added": 0,
+      "git_added": 20,
+      "unique_added": 14,
       "corrections_to_saved_days": [],
       "release_archives_previous": 32,
       "release_archives_total": 32,
