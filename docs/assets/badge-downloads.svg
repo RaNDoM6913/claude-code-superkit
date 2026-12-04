@@ -1,9 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="348" height="28" viewBox="0 0 348 28" role="img" aria-label="npm downloads 1089, GitHub clones 2439, unique cloners 922, data through npm 2026-12-02, GitHub 2026-12-03, checked 2026-12-04">
-  <title>npm downloads: 1089 since first publication on 2026-10-16. GitHub clones: 2439 for 2026-10-19 through 2026-12-03. Unique cloners: 922, summed per period (first window plus daily uniques), so repeat visitors across periods count more than once. Snapshot checked 2026-12-04; data through npm 2026-12-02, GitHub 2026-12-03. Not successful installations. Details: docs/DOWNLOAD_STATS.md.</title>
+<svg xmlns="http://www.w3.org/2000/svg" width="348" height="28" viewBox="0 0 348 28" role="img" aria-label="npm downloads 1092, GitHub clones 2439, unique cloners 922, data through 2026-12-03, checked 2026-12-04">
+  <title>npm downloads: 1092 since first publication on 2026-10-16. GitHub clones: 2439 for 2026-10-19 through 2026-12-03. Unique cloners: 922, summed per period (first window plus daily uniques), so repeat visitors across periods count more than once. Snapshot checked 2026-12-04; data through 2026-12-03. Not successful installations. Details: docs/DOWNLOAD_STATS.md.</title>
   <rect width="190" height="28" fill="#1e293b"/>
   <rect x="190" width="158" height="28" fill="#007EC6"/>
   <g fill="#ffffff" text-anchor="middle" font-family="Verdana, Geneva, sans-serif" font-size="10" font-weight="700" letter-spacing="0.8">
     <text x="95" y="18">NPM • CLONES • UNIQUE</text>
-    <text x="269" y="18">1089 • 2439 • 922</text>
+    <text x="269" y="18">1092 • 2439 • 922</text>
   </g>
 </svg>
