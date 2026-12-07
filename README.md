@@ -56,13 +56,13 @@ AgentShield (102 rules), a red/blue adversarial audit and a guard against hijack
 **Claude Code** (Node.js 18+, macOS / Linux / Windows), from your project:
 
 ```bash
-npx claude-code-superkit@1.6.1
+npx claude-code-superkit@1.6.2
 ```
 
 **Codex CLI only** — no Claude files are written:
 
 ```bash
-npx claude-code-superkit@1.6.1 --codex-only
+npx claude-code-superkit@1.6.2 --codex-only
 ```
 
 Then open Claude Code and run **`/superkit-init`**. It scans your code and writes a filled-in `CLAUDE.md`, architecture docs, project trees and rules with your real paths.
@@ -90,7 +90,7 @@ bash setup.sh --defaults                               # non-interactive (CI)
 
 **Staying current:** a SessionStart hook updates unmodified superkit files and reports the ones you customized. Run `/superkit-evolve` to fix documentation drift.
 
-Release archives and checksums: [v1.6.1 on GitHub](https://github.com/RaNDoM6913/claude-code-superkit/releases/tag/v1.6.1) · [npm](https://www.npmjs.com/package/claude-code-superkit/v/1.6.1) · [Detailed install guide](docs/INSTALL-CLAUDE-CODE.md)
+Release archives and checksums: [v1.6.2 on GitHub](https://github.com/RaNDoM6913/claude-code-superkit/releases/tag/v1.6.2) · [npm](https://www.npmjs.com/package/claude-code-superkit/v/1.6.2) · [Detailed install guide](docs/INSTALL-CLAUDE-CODE.md)
 
 </details>
 
@@ -173,28 +173,25 @@ Release archives and checksums: [v1.6.1 on GitHub](https://github.com/RaNDoM6913
 
 All 16 commands with flags and examples: **[Chapter 1](docs/guide/01-getting-started.md)**.
 
-## 🆕 What's New in v1.6.1
+## 🆕 What's New in v1.6.2
 
 > [!TIP]
-> **The frontend UI reviewers now check worst-case data, touch and pointer input** — and `/superkit-evolve` can record the design decisions a session produced. Several of these ideas are adapted from [emilkowalski/skills](https://github.com/emilkowalski/skills) (MIT).
+> **`/dev` now asks before it builds, and the bugfix flow no longer "fixes" behavior that is intended.** Ideas adapted from [github/spec-kit](https://github.com/github/spec-kit) (MIT).
 
-- 🧪 **New `ui-edge-case-reviewer`** — traces long, short and non-Latin text, 0 / 1 / huge counts, missing media and optional fields through your UI code, against the limits your schema and API actually set. It is the 57th Claude agent.
-- 👆 **Touch and pointer reviews** — the motion and interaction reviewers check hover motion on touch, drag and hold gestures, text inputs under 16px, `100vh` app shells and `touch-action`; the motion and interaction rules carry the same guidance.
-- 📝 **`/superkit-evolve design`** — turns the design corrections you made in a session into rules in `DESIGN.md`, and writes nothing until you confirm. The frontend-ui reviewers read `DESIGN.md` as documented decisions.
-- 🎯 **GAN harness** — plans include a worst-case data scenario, and `gan-evaluator` never passes a run that broke its scope.
+- ❓ **`/dev` clarifies first** — Standard and Complex tasks get at most 5 questions in one message, only where the answer changes the plan, each with a recommended answer. Everything else is stated as an assumption.
+- 🧱 **`plan-checker` verifies field limits** — a length, enum, nullability, range or format in your plan is checked against server-side validation, the schema or the ORM model; a mismatch blocks the plan.
+- 🐞 **`/workflow bugfix` can say "not a defect"** — when the docs or tests show the behavior is intended, it writes no test, changes no code and points you to `/dev` for a behavior change.
 
 <details>
-<summary><b>Everything in v1.6.1</b></summary>
+<summary><b>Everything in v1.6.2</b></summary>
 
 <br>
 
-- 🧪 **`ui-edge-case-reviewer`:** read-only review of what your UI does with extreme data; a limit that cannot be found in the code is reported as `NOT FOUND`, never invented. The `ui-reviewer` umbrella routes to it, and `impeccable-craft` dispatches it for components that render user, API or locale data.
-- 🎞️ **Motion and interaction:** `ui-motion-reviewer` gains a Pointer and gestures area; `ui-interaction-reviewer` gains touch and mobile web. The rules gain the matching sections, including "Counts and dates". An ungated hover move or scale is now a WARNING from the motion reviewer when the rule is installed (it was a SUGGESTION). Mobile-browser behavior is reported as `needs verification`, not asserted.
-- 🔤 **`ui-typography-reviewer`:** line length and tracking checks now follow what each text role actually receives, including inherited `em` tracking and `ch` caps declared on a wrapper.
-- 🖼️ **`DESIGN.md`:** `/superkit-evolve design` lists your corrections as `[NEW]`, `[TIGHTEN]` or `[CLASH]` items and writes only the ones you confirm; the seven frontend-ui reviewers and `impeccable-craft` read the file, and the aesthetics rule ranks it above the package defaults.
-- 🎯 **GAN harness:** `gan-planner` adds a worst-case data scenario, `gan-generator` enters those values at full length, and `gan-evaluator` re-checks the cited limits. Any scope violation rules out PASS.
-- 📖 **Docs:** the README below the header is restructured with collapsible reference sections; the frontend-ui docs match what the agents report; the credits name the MIT-licensed `emilkowalski/skills` source.
-- 🔢 **Counts:** Claude agents 56 → 57; commands, hooks, skills and rules are unchanged.
+- ❓ **`/dev` Phase 1 Clarify step:** checks what the task leaves open (data and limits, error, empty, loading and concurrent states, access, compatibility, implied targets, what is out of scope). Each question carries a "why it matters" line and a recommended answer. The record, "Clarifications & Assumptions", goes to the architect, the plan, the Sprint Contract and `plan-checker`, and into the Phase 15 report. Simple tasks are asked only when an unknown blocks a correct implementation. Still 16 phases.
+- 🧱 **`plan-checker`:** a limit the plan or contract states must match its canonical source: server-side validation, the migration/schema or the ORM model (a form `maxLength` does not count). A deliberate change needs a plan item that changes the source; when no source is found the limit is reported as an unverified assumption. Still 8 checks.
+- 🐞 **`debug-observer` verdict `NOT A DEFECT`:** it needs a cited source of intent that the reported behavior matches (docs, API spec, ADR, `DESIGN.md` / `CLAUDE.md`, a test asserting it, or a requirement you supplied) and a verified trace to the code implementing it. When no source settles intent, `/workflow bugfix` asks "intended behavior or defect?" before any test is written; a report that mixes both gets the defect diagnosed and the intended part named.
+- 🔢 **Counts:** unchanged: 57 agents, 16 commands, 42 hooks, 22 skills, 19 rules.
+- 🤖 **Codex:** the Codex skills are unchanged in this release; their mirrors of these three changes follow.
 
 Full history: [CHANGELOG](CHANGELOG.md) · [all releases](https://github.com/RaNDoM6913/claude-code-superkit/releases)
 
@@ -246,7 +243,7 @@ Two optional, self-contained packages. Their rules load only when you edit match
 | 🖌️ **frontend-ui** | Stops AI-reflex design: banned fonts, OKLCH color discipline, a 4-question animation test, an 11-item reflex audit | 7 agents · 7 rules · 3 hooks · 1 skill — [docs](docs/FRONTEND-UI.md) · [Chapter 14](docs/guide/14-frontend-ui.md) |
 | 🎬 **frontend-3d** | GSAP ScrollTrigger, R3F scenes, 3D UI and perf reviewers; skills from real debugging (color distortion, timeline compression, UV mismatches) | 4 agents · 6 skills · 4 hooks · 3 rules · 1 command — [docs](docs/FRONTEND-3D.md) · [Chapter 13](docs/guide/13-frontend-3d.md) |
 
-Credits: [Impeccable](https://github.com/pbakaus/impeccable) (Apache-2.0) · [Emil Kowalski's skill](https://github.com/emilkowalski/skill) · [emilkowalski/skills](https://github.com/emilkowalski/skills) (MIT)
+Credits: [Impeccable](https://github.com/pbakaus/impeccable) (Apache-2.0) · [Emil Kowalski's skill](https://github.com/emilkowalski/skill) · [emilkowalski/skills](https://github.com/emilkowalski/skills) (MIT) · [github/spec-kit](https://github.com/github/spec-kit) (MIT)
 
 </details>
 
@@ -264,7 +261,7 @@ Credits: [Impeccable](https://github.com/pbakaus/impeccable) (Apache-2.0) · [Em
 | Rules | 19 shipped (7 core + 2 stack + 3 frontend-3d + 7 frontend-ui) + 1 internal | 1 file (`packages/codex/rules/default.rules` — approval policy DSL) |
 | Subagent dispatch | Agent tool | spawn_agent |
 
-- **Install / update:** `npx claude-code-superkit@1.6.1 --codex-only` from your project. Re-runs update unmodified skills with backups and keep anything you customized.
+- **Install / update:** `npx claude-code-superkit@1.6.2 --codex-only` from your project. Re-runs update unmodified skills with backups and keep anything you customized.
 - **Safety:** the installer grants no hook trust; review the hook definition through `/hooks`. Handlers run no project scripts and contact no services. POSIX only.
 - **How the roles were made:** Astra-authored native instructions, compared against the Claude rework in records [G1](docs/superpowers/migrations/astra-native/evidence/GPT-claude-parity-G1-2026-11-10.md) · [G2–G6](docs/superpowers/migrations/astra-native/evidence/GPT-claude-parity-G2-G6-2026-11-10.md) · [G7–G9](docs/superpowers/migrations/astra-native/evidence/GPT-claude-parity-G7-G9-2026-11-15.md) · [G10](docs/superpowers/migrations/astra-native/evidence/GPT-claude-parity-G10-2026-11-18.md).
 
