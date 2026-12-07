@@ -4,12 +4,12 @@ Orchestration is where the superkit's components work together. Commands dispatc
 
 ## The /dev Pipeline: 16 Phases
 
-`/dev <task>` is the full development orchestrator. It triggers **automatically** for all code-changing tasks (always-on via `dev-workflow.md` rule). Phase 1 complexity assessment (5 factors: file count, line changes, novelty, risk, ambiguity) determines which phases to skip.
+`/dev <task>` is the full development orchestrator. It triggers **automatically** for all code-changing tasks (always-on via `dev-workflow.md` rule). Phase 1 complexity assessment (5 factors: file count, line changes, novelty, risk, ambiguity) determines which phases to skip. On Standard and Complex tasks Phase 1 also asks up to 5 clarifying questions in one message when the answer would change the plan or the Sprint Contract; everything not asked is recorded as an explicit assumption.
 
 ```
 Phase 0: Read Docs      Read architecture docs relevant to task scope
                         |
-Phase 1: Understand     Detect stack, parse task, assess complexity (5 factors), search patterns
+Phase 1: Understand     Detect stack, parse task, assess complexity (5 factors), search patterns, clarify unknowns (≤5 questions)
                         |
 Phase 2: Architect      [Complex only] Dispatch architect: compare viable approaches, recommend one
                         |

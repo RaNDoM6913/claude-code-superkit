@@ -19,7 +19,7 @@ $ARGUMENTS
 3. Consume gate verdicts exactly as produced: plan-checker → PASS/REVISE/BLOCK · evaluator → PROCEED/ITERATE/ESCALATE · goal-verifier → PASS/NEEDS-ATTENTION/NEEDS-REMEDIATION · critic → APPROVE/CONCERN/BLOCK.
 4. On any failed gate or retry, escalate effort to `max` for the next attempt and say you are doing so — never silently re-run at the same effort.
 5. Never claim completion while compilation or tests fail. The Phase 15 report is emitted only after every non-skipped phase has run.
-6. If the task is ambiguous, ask the user before Phase 7 (Implement) — not after.
+6. Resolve requirement ambiguity in Phase 1 (step 6, Clarify) — before implementing, not after. An unknown found later that would change the plan or the Sprint Contract → ask the user before continuing; never settle it silently once Phase 7 (Implement) has started.
 7. Always read existing patterns before writing new code — search first, reuse the closest implementation as reference.
 
 ## Phase Overview & Skip Matrix
@@ -86,7 +86,13 @@ Missing docs are not an error — note what was absent and continue.
 
 5. **Identify the closest existing implementation** and read it — it is the reference pattern for Phase 7.
 
-**Done when:** stack detected, complexity class declared, reference pattern read.
+6. **Clarify** — Standard and Complex; Simple only when an unknown blocks a correct implementation. Check what the task leaves open in the areas that shape the plan and the Sprint Contract: data and limits (fields, sizes, enums, retention) · states (error, empty, loading, duplicate or concurrent action) · access (who may do it) · compatibility (existing clients, existing data, API versions) · measurable targets the task implies (latency, volume) · the out-of-scope boundary.
+   - **Ask only when the answer changes the plan or the contract.** Never ask what the task text, the repository or the docs already answer; never ask about implementation method or stack choice — that is your decision (the architect's on Complex).
+   - **At most 5 questions**, highest impact × uncertainty first, all in ONE message; then stop and wait for the reply. Each: a full question ending with `?`, one plain "why it matters" line, and a recommended answer (2–4 options when the choices are discrete).
+   - **Every unknown you do not ask about becomes an explicit assumption** — the default you chose where the task was silent — listed in the same message. "Proceed" / "your call" or a partial reply → the recommended answers to the unanswered questions become assumptions, marked as such. Nothing worth asking → state the assumptions and continue without waiting.
+   - Record the outcome as **Clarifications & Assumptions** (`Q → A` lines, then the assumptions). It is part of the task from here on: Phases 2, 4, 5 and 6 build on it.
+
+**Done when:** stack detected, complexity class declared, reference pattern read, Clarify settled (questions answered or none needed; any assumptions listed).
 
 ## Phase 2 — Architect (Complex only)
 
@@ -96,6 +102,7 @@ Design the architecture for this task:
 Task: [description]
 Current architecture: [from Phase 0 docs]
 Affected components: [from Phase 1]
+Clarifications & Assumptions: [from Phase 1 — settled, do not re-ask]
 Compare the viable approaches with trade-offs; recommend one.
 ```
 Use the recommendation to shape Phase 4; a `[BLOCKING]` Open Question → ask the user before planning. If the chosen approach had real alternatives and lasting consequences (framework/data-model/protocol/security choice), append an ADR to `docs/adr/` from `docs-templates/adr-template.md` recording the rejected alternatives and why — skip for trivial or easily-reversible choices, and if `docs-templates/adr-template.md` is absent, skip silently rather than blocking on a missing template.
@@ -110,7 +117,7 @@ Present to the user: "Here's the pseudocode for [core logic]. Does this match yo
 
 ## Phase 4 — Plan
 
-Produce a checklist plan organized by component — include only relevant sections:
+Produce a checklist plan organized by component, consistent with the Phase 1 Clarifications & Assumptions — include only relevant sections:
 
 ```
 ## Implementation Plan
@@ -135,7 +142,7 @@ Produce a checklist plan organized by component — include only relevant sectio
 
 ## Phase 5 — Contract (Standard: 5–10 criteria · Complex: 10–20)
 
-Write testable acceptance criteria — the evaluator checks exactly these in Phase 8:
+Write testable acceptance criteria, built on the Phase 1 Clarifications & Assumptions (an answered or assumed limit, state or target becomes a criterion) — the evaluator checks exactly these in Phase 8:
 
 ```
 ## Sprint Contract
@@ -150,7 +157,7 @@ Threshold uses the evaluator's 0–10 scale — default 7 unless a criterion war
 
 ## Phase 6 — Validate Plan
 
-Dispatch **plan-checker** with the task description, the Phase 4 plan (inline), the Phase 5 contract and, on a re-dispatch, its previous report.
+Dispatch **plan-checker** with the task description including the Phase 1 Clarifications & Assumptions (part of the goals), the Phase 4 plan (inline), the Phase 5 contract and, on a re-dispatch, its previous report.
 - **PASS** → Phase 7.
 - **REVISE** → fix each blocking issue in the plan or contract, re-dispatch with the previous report (max 2 re-dispatches, then treat as BLOCK).
 - **BLOCK** → `NOT FOUND: plan` or `NOT FOUND: goals`: re-dispatch with the missing input. Otherwise stop; present the issues to the user.
@@ -255,11 +262,15 @@ Emit only after all non-skipped phases completed:
 ### Task
 [Original task description]
 
+### Clarifications & Assumptions (omit section if none)
+- Q: [question] → A: [answer]
+- Assumed: [default chosen where the task was silent or a question went unanswered]
+
 ### Phases Executed
 | # | Phase | Status | Notes |
 |---|-------|--------|-------|
 | 0 | Read Docs | ✅ | N docs read |
-| 1 | Understand | ✅ | [components], [complexity] |
+| 1 | Understand | ✅ | [components], [complexity]; clarify: N asked, M assumed |
 | 2 | Architect | ⏭/✅ | [skipped: not Complex / approach chosen] |
 | 3 | Pseudocode | ⏭/✅ | |
 | 4 | Plan | ✅ | N items |
@@ -302,6 +313,9 @@ Co-Authored-By: Claude <noreply@anthropic.com>
 - Phases run in order; Skip Matrix is the only source of skips.
 - Gate verdicts consumed verbatim; failed gate → retry at `max` effort, say so.
 - No completion claims over failing builds/tests; report only after all non-skipped phases.
+- Requirement unknowns are settled in Phase 1: ≤5 questions in one message, the rest stated as assumptions — never a silent guess.
 - LOW-confidence findings go to Open Questions, never silently dropped.
 - Reviewer `Specialist follow-up` entries → one follow-up wave of installed, not-yet-run agents; the rest go to Open Questions with a reason.
 - Conventional commits: `feat|fix|docs|refactor|chore|test|perf(scope): description`.
+
+*Clarify step adapted from github/spec-kit (MIT).*
