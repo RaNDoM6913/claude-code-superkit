@@ -4,6 +4,8 @@ All notable changes to claude-code-superkit are documented here.
 
 ## [Unreleased]
 
+- **`plan-checker` checks stated field limits against the code (idea from `github/spec-kit`, MIT):** a length, enum, nullability, range or format that the plan or the Sprint Contract states must match its canonical source: server-side validation, the migration/schema or the ORM model (a form `maxLength` does not count). A mismatch is a false codebase claim and blocks the plan; a deliberate change needs an item that changes the source; no source found → unverified assumption. Part of the existing Codebase Facts check, still 8 checks; the Codex mirror follows later.
+
 - **`/dev` Phase 1 settles requirement unknowns before planning (idea from `github/spec-kit`, MIT):** a new Clarify step for Standard and Complex tasks (Simple only when an unknown blocks a correct implementation). It checks what the task leaves open: data and limits, error/empty/loading and concurrent states, access, compatibility, implied targets and the out-of-scope boundary. It asks at most 5 questions in one message, only where the answer changes the plan or the Sprint Contract, each with a "why it matters" line and a recommended answer; every other unknown is stated as an explicit assumption. The record (Clarifications & Assumptions) goes to the architect, the plan, the contract and plan-checker, and into the Phase 15 report. Hard Rule 6 now points at this step. Still 16 phases; the Codex `dev-orchestrator` mirror follows later.
 
 ## [1.6.1] — 2026-12-01
