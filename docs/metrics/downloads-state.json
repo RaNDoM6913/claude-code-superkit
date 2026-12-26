@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "repository": "RaNDoM6913/claude-code-superkit",
-  "checked_on": "2026-12-09",
+  "checked_on": "2026-12-26",
   "checked_on_timezone": "Europe/Warsaw",
   "daily_data_timezone": "UTC",
   "refresh_mode": "scheduled_every_2_days_plus_manual_on_user_request",
@@ -23,12 +23,12 @@
   },
   "npm": {
     "package": "claude-code-superkit",
-    "source": "https://api.npmjs.org/downloads/range/2026-10-16:2026-12-08/claude-code-superkit",
+    "source": "https://api.npmjs.org/downloads/range/2026-10-16:2026-12-25/claude-code-superkit",
     "latest_available_day_source": "https://api.npmjs.org/downloads/point/last-day/claude-code-superkit",
     "first_publication_date": "2026-10-16",
     "coverage_start": "2026-10-16",
-    "data_through": "2026-12-08",
-    "total_downloads": 1348,
+    "data_through": "2026-12-25",
+    "total_downloads": 1658,
     "unobserved_ranges": [],
     "daily_downloads": {
       "2026-10-16": 275,
@@ -84,21 +84,43 @@
       "2026-12-05": 19,
       "2026-12-06": 2,
       "2026-12-07": 165,
-      "2026-12-08": 21
+      "2026-12-08": 21,
+      "2026-12-09": 19,
+      "2026-12-10": 18,
+      "2026-12-11": 7,
+      "2026-12-12": 16,
+      "2026-12-13": 20,
+      "2026-12-14": 40,
+      "2026-12-15": 5,
+      "2026-12-16": 13,
+      "2026-12-17": 25,
+      "2026-12-18": 29,
+      "2026-12-19": 6,
+      "2026-12-20": 27,
+      "2026-12-21": 11,
+      "2026-12-22": 28,
+      "2026-12-23": 19,
+      "2026-12-24": 20,
+      "2026-12-25": 7
     }
   },
   "git": {
     "source": "https://api.github.com/repos/RaNDoM6913/claude-code-superkit/traffic/clones",
     "coverage_start": "2026-10-19",
-    "data_through": "2026-12-08",
+    "data_through": "2026-12-25",
     "history_before_coverage_start": "unavailable",
-    "total_recorded_clones": 2918,
-    "unobserved_ranges": [],
+    "total_recorded_clones": 3182,
+    "unobserved_ranges": [
+      {
+        "start": "2026-12-09",
+        "end": "2026-12-11"
+      }
+    ],
     "last_api_window": {
-      "start": "2026-11-25",
-      "end": "2026-12-08",
-      "total_clones": 981,
-      "unique_cloners": 272
+      "start": "2026-12-12",
+      "end": "2026-12-25",
+      "total_clones": 264,
+      "unique_cloners": 76
     },
     "daily_clones": {
       "2026-10-19": 7,
@@ -151,10 +173,24 @@
       "2026-12-05": 306,
       "2026-12-06": 15,
       "2026-12-07": 67,
-      "2026-12-08": 35
+      "2026-12-08": 35,
+      "2026-12-12": 135,
+      "2026-12-13": 10,
+      "2026-12-14": 6,
+      "2026-12-15": 12,
+      "2026-12-16": 16,
+      "2026-12-17": 9,
+      "2026-12-18": 10,
+      "2026-12-19": 11,
+      "2026-12-20": 12,
+      "2026-12-21": 17,
+      "2026-12-22": 3,
+      "2026-12-23": 11,
+      "2026-12-24": 4,
+      "2026-12-25": 8
     },
     "unique_cloners": {
-      "total": 1040,
+      "total": 1125,
       "method": "unique cloners of the first saved API window plus the sum of daily unique cloners for each later UTC date; people active on several periods are counted once per period, so this is an upper bound on distinct people",
       "base_period": {
         "start": "2026-10-19",
@@ -199,7 +235,21 @@
         "2026-12-05": 31,
         "2026-12-06": 8,
         "2026-12-07": 31,
-        "2026-12-08": 20
+        "2026-12-08": 20,
+        "2026-12-12": 12,
+        "2026-12-13": 7,
+        "2026-12-14": 4,
+        "2026-12-15": 6,
+        "2026-12-16": 9,
+        "2026-12-17": 3,
+        "2026-12-18": 5,
+        "2026-12-19": 5,
+        "2026-12-20": 10,
+        "2026-12-21": 8,
+        "2026-12-22": 2,
+        "2026-12-23": 6,
+        "2026-12-24": 3,
+        "2026-12-25": 5
       },
       "unobserved_daily_uniques": "Dates before 2026-11-02 were saved only as one window aggregate; daily uniques for them are unavailable."
     }
@@ -207,47 +257,47 @@
   "release_archives": {
     "included_in_badges": false,
     "source": "https://api.github.com/repos/RaNDoM6913/claude-code-superkit/releases?per_page=100",
-    "total_downloads": 37,
+    "total_downloads": 45,
     "assets": [
       {
         "tag": "v1.6.2",
         "name": "claude-code-superkit-1.6.2-source.zip",
-        "downloads": 2
+        "downloads": 3
       },
       {
         "tag": "v1.6.2",
         "name": "claude-code-superkit-1.6.2.tgz",
-        "downloads": 3
+        "downloads": 4
       },
       {
         "tag": "v1.6.1",
         "name": "claude-code-superkit-1.6.1-source.zip",
-        "downloads": 3
+        "downloads": 4
       },
       {
         "tag": "v1.6.1",
         "name": "claude-code-superkit-1.6.1.tgz",
-        "downloads": 5
+        "downloads": 6
       },
       {
         "tag": "v1.6.0",
         "name": "claude-code-superkit-1.6.0-source.zip",
-        "downloads": 2
+        "downloads": 3
       },
       {
         "tag": "v1.6.0",
         "name": "claude-code-superkit-1.6.0.tgz",
-        "downloads": 4
+        "downloads": 5
       },
       {
         "tag": "v1.5.4",
         "name": "claude-code-superkit-1.5.4-source.zip",
-        "downloads": 3
+        "downloads": 4
       },
       {
         "tag": "v1.5.4",
         "name": "claude-code-superkit-1.5.4.tgz",
-        "downloads": 5
+        "downloads": 6
       },
       {
         "tag": "v1.5.3",
@@ -873,6 +923,44 @@
       "release_archives_previous": 32,
       "release_archives_total": 37,
       "notes": "Automated refresh (update_counters.py). Full npm history 2026-10-16..2026-12-08 re-compared; Git clones window re-checked; unfinished UTC day 2026-12-09 not saved."
+    },
+    {
+      "checked_on": "2026-12-26",
+      "kind": "incremental",
+      "previous_npm_total": 1348,
+      "npm_total": 1658,
+      "previous_git_total": 2918,
+      "git_total": 3182,
+      "previous_unique_total": 1040,
+      "unique_total": 1125,
+      "npm_data_through": "2026-12-25",
+      "git_data_through": "2026-12-25",
+      "new_dates": [
+        "2026-12-09",
+        "2026-12-10",
+        "2026-12-11",
+        "2026-12-12",
+        "2026-12-13",
+        "2026-12-14",
+        "2026-12-15",
+        "2026-12-16",
+        "2026-12-17",
+        "2026-12-18",
+        "2026-12-19",
+        "2026-12-20",
+        "2026-12-21",
+        "2026-12-22",
+        "2026-12-23",
+        "2026-12-24",
+        "2026-12-25"
+      ],
+      "npm_added": 310,
+      "git_added": 264,
+      "unique_added": 85,
+      "corrections_to_saved_days": [],
+      "release_archives_previous": 37,
+      "release_archives_total": 45,
+      "notes": "npm overlap 2026-12-01..2026-12-08 rechecked; new days through 2026-12-25 saved. Git API window 2026-12-12..2026-12-25 rechecked; 2026-12-09..2026-12-11 unavailable and recorded as unobserved. Release ZIP/TGZ snapshot refreshed; SHA256SUMS excluded."
     }
   ]
 }
